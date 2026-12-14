@@ -12,6 +12,43 @@
   <input id="urlInput" type="url" placeholder="https://example.com" />
   <button id="saveBtn">Save Link</button>
 
-  <ul id="linkList"></ul>
+  <ul id="linkList"></ul> 
+  <script>
+    const titleInput = document.getElementById("titleInput");
+    const urlInput = document.getElementById("urlInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const linkList = document.getElementById("linkList");
+
+    let links = JSON.parse(localStorage.getItem("myLinks")) || [];
+
+    function renderLinks() {
+      linkList.innerHTML = "";
+      links.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="${item.url}" target="_blank">${item.title}</a> <button onclick="deleteLink(${index})">Delete</button>`;
+        linkList.appendChild(li);
+      });
+    }
+
+    function deleteLink(index) {
+      links.splice(index, 1);
+      localStorage.setItem("myLinks", JSON.stringify(links));
+      renderLinks();
+    }
+
+    saveBtn.addEventListener("click", () => {
+      const title = titleInput.value.trim();
+      const url = urlInput.value.trim();
+      if (!title || !url) return;
+
+      links.push({ title, url });
+      localStorage.setItem("myLinks", JSON.stringify(links));
+      titleInput.value = "";
+      urlInput.value = "";
+      renderLinks();
+    });
+
+    renderLinks();
+  </script>
 </body>
 </html>
